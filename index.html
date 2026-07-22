@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghid Hărți & Locații Importante - Familia Es Todo</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-panel: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        header h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        header .author {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background-color: #000;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .zoom-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-main);
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            pointer-events: none;
+        }
+
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Familia Es Todo</h1>
+        <h2>Atlas Locații & Hărți Importante</h2>
+        <div class="author">by Little Mario</div>
+    </header>
+
+    <div class="container">
+        <!-- 1 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d67a5.jpg', 'Locație Rulotă Livrat (Murrieta Oil Field)')">
+                <img src="image_6d67a5.jpg" alt="Locație Rulotă Livrat">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">📍 Rulotă Livrat (Murrieta Oil Field)</div>
+                <div class="card-desc">Punct strategic pentru livrări și activități în zona de est / Murrieta Oil Field.</div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d687a.jpg', 'Spital Cayo')">
+                <img src="image_6d687a.jpg" alt="Spital Cayo">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🏥 Spital Cayo</div>
+                <div class="card-desc">Punctul medical principal de pe insulă pentru recuperare și tratament.</div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d6b63.jpg', 'Pescuit Braconier')">
+                <img src="image_6d6b63.jpg" alt="Pescuit Braconier">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🎣 Pescuit Braconier</div>
+                <div class="card-desc">Zonă maritimă dedicată activităților ilegale de pescuit și recoltare.</div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d6bdd.jpg', 'Cumpărare Acetonă (Humane Labs & Research)')">
+                <img src="image_6d6bdd.jpg" alt="Cumpărare Acetonă">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🧪 Cumpărare Acetonă</div>
+                <div class="card-desc">Locația de achiziție a acetonei, situată în perimetrul Humane Labs & Research.</div>
+            </div>
+        </div>
+
+        <!-- 5 (Updated version) -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d6f9f.jpg', 'Rulotă Livrat (Vespucci / Magellan Ave)')">
+                <img src="image_6d6f9f.jpg" alt="Rulotă Livrat Vespucci">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🚐 Rulotă Livrat (Vespucci)</div>
+                <div class="card-desc">Punct alternativ de livrare detaliat în zona Vespucci / Magellan Avenue.</div>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d6ee2.jpg', 'Rulotă Livrat (Grand Senora Desert / Harmony)')">
+                <img src="image_6d6ee2.jpg" alt="Rulotă Livrat deșert">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🏜️ Rulotă Livrat (Grand Senora)</div>
+                <div class="card-desc">Punct de livrare în mediul de deșert, aproape de Harmony.</div>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6d6f06.jpg', 'Rulotă Livrat (Mirror Park / East Mirror Drive)')">
+                <img src="image_6d6f06.jpg" alt="Rulotă Mirror Park">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🏡 Rulotă Livrat (Mirror Park)</div>
+                <div class="card-desc">Traseu și locație de livrare amplasată în zona rezidențială Mirror Park.</div>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6dc1bb.jpg', 'Craftare Arme')">
+                <img src="image_6dc1bb.jpg" alt="Craftare Arme">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">⚙️ Craftare Arme</div>
+                <div class="card-desc">Atelier sau stație specializată pentru fabricarea echipamentului armat.</div>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6dc214.jpg', 'Spital Cayo (Zoom-out)')">
+                <img src="image_6dc214.jpg" alt="Spital Cayo detaliu larg">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🗺️ Spital Cayo (Ansamblu)</div>
+                <div class="card-desc">Perspectivă generală extinsă asupra zonei spitalului de pe insulă.</div>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6dc259.jpg', 'Procesare Marijuana')">
+                <img src="image_6dc259.jpg" alt="Procesare Marijuana">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">🌿 Procesare Marijuana</div>
+                <div class="card-desc">Centrul de rafinare și procesare a producției de marijuana.</div>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="card">
+            <div class="card-image-wrapper" onclick="openModal('image_6dc5bb.jpg', 'Procesare Cocaină')">
+                <img src="image_6dc5bb.jpg" alt="Procesare Cocaină">
+                <div class="zoom-badge">🔍 Mărește</div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">⚡ Procesare Cocaină</div>
+                <div class="card-desc">Locația dedicată procesării cocainei (necesită acetonă de la Humane Labs).</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <img id="modalImg" src="" alt="Imagine Mărită">
+        </div>
+    </div>
+
+    <script>
+        function openModal(imgSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = imgSrc;
+            modal.classList.add('clear-modal');
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
